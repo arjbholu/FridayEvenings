@@ -872,7 +872,7 @@
 
   /* ---------- the eleven ---------- */
   var people = [
-    {n:"Hima",       c:"#cdb69c", skin:"#c68642", hair:"#241a12", style:"long"},
+    {n:"Hima",       c:"#ead9bc", skin:"#c68642", hair:"#241a12", style:"long"},
     {n:"Siddharth",  c:"#5eb2c7", skin:"#a0662c", hair:"#17110c", style:"beard"},
     {n:"OJ",         c:"#8f7fd4", skin:"#e0ac69", hair:"#2b1d12", style:"glasses"},
     {n:"Deepanshu",  c:"#e8833a", skin:"#8d5524", hair:"#120d09", style:"spiky"},
@@ -890,7 +890,7 @@
 
   function hairSVG(p){
     switch(p.style){
-      case "long": return '<path d="M21 40 a19 19 0 0 1 38 0 l3 26 a6 6 0 0 1 -12 2 l-1-20 h-18 l-1 20 a6 6 0 0 1 -12-2Z" fill="'+p.hair+'"/>';
+      case "long": return '<path d="M21 38 a19 19 0 0 1 38 0 l-3-9 a19 14 0 0 0 -32 0Z" fill="'+p.hair+'"/><path d="M19 32 h8 v36 a4 4 0 0 1 -8 0Z" fill="'+p.hair+'"/><path d="M53 32 h8 v36 a4 4 0 0 1 -8 0Z" fill="'+p.hair+'"/>';
       case "bun": return '<circle cx="40" cy="13" r="8" fill="'+p.hair+'"/><path d="M21 36 a19 19 0 0 1 38 0 l-2-8 a20 15 0 0 0 -34 0Z" fill="'+p.hair+'"/>';
       case "curly": return '<g fill="'+p.hair+'"><circle cx="26" cy="24" r="8"/><circle cx="36" cy="17" r="9"/><circle cx="47" cy="17" r="9"/><circle cx="55" cy="25" r="8"/></g>';
       case "spiky": return '<path d="M22 32 l4-13 6 8 5-12 6 10 6-9 4 12 5-6 1 12 a20 14 0 0 0 -37-2Z" fill="'+p.hair+'"/>';
@@ -911,13 +911,13 @@
       + '<ellipse cx="29" cy="100" rx="7" ry="3.6" fill="#241a12"/><ellipse cx="51" cy="100" rx="7" ry="3.6" fill="#241a12"/>'
       + '<g class="arm-l" style="--d:'+delay+'s"><path d="M24 58 L12 74" stroke="'+p.c+'" stroke-width="8" stroke-linecap="round"/><circle cx="11" cy="76" r="4.6" fill="'+p.skin+'"/></g>'
       + '<g class="arm-r" style="--d:'+delay+'s"><path d="M56 58 L69 44" stroke="'+p.c+'" stroke-width="8" stroke-linecap="round"/><circle cx="70" cy="42" r="4.6" fill="'+p.skin+'"/></g>'
-      + '<path d="M22 88 v-26 a18 12 0 0 1 36 0 v26 a5 5 0 0 1 -5 5 h-26 a5 5 0 0 1 -5-5Z" fill="'+p.c+'"/>'
-      + '<path d="M22 74 h36" stroke="rgba(255,255,255,.35)" stroke-width="4"/>'
+      + '<path d="M22 88 v-26 a18 12 0 0 1 36 0 v26 a5 5 0 0 1 -5 5 h-26 a5 5 0 0 1 -5-5Z" fill="'+p.c+'"'+(p.n==="Hima"?' stroke="#b49b7f" stroke-width="1.6"':'')+'/>'
+      + '<path d="M22 74 h36" stroke="'+(p.n==="Hima"?"#b49b7f":"rgba(255,255,255,.35)")+'" stroke-width="'+(p.n==="Hima"?"5":"4")+'"/>'
       + '<circle cx="40" cy="35" r="18" fill="'+p.skin+'"/>'
       + hairSVG(p)
       + '<g class="blink" style="--d:'+delay+'s" fill="#241a12"><circle cx="32.5" cy="36" r="2.3"/><circle cx="47.5" cy="36" r="2.3"/></g>'
       + '<path d="M34 44 q6 5 12 0" fill="none" stroke="#7a4a21" stroke-width="2.4" stroke-linecap="round"/>'
-      + '<circle cx="27" cy="43" r="3.6" fill="'+(p.n==="Hima"?"#b99b7d":"#e86a92")+'" opacity=".45"/><circle cx="53" cy="43" r="3.6" fill="'+(p.n==="Hima"?"#b99b7d":"#e86a92")+'" opacity=".45"/>'
+      + '<circle cx="27" cy="43" r="3.6" fill="'+(p.n==="Hima"?"#cbb59a":"#e86a92")+'" opacity="'+(p.n==="Hima"?".3":".45")+'"/><circle cx="53" cy="43" r="3.6" fill="'+(p.n==="Hima"?"#cbb59a":"#e86a92")+'" opacity="'+(p.n==="Hima"?".3":".45")+'"/>'
       + extraSVG(p)
       + '</svg></span>';
   }
